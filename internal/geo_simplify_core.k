@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_simplify_core;
 
 import std;
 

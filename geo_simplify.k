@@ -1,7 +1,7 @@
 namespace geo_simplify;
 
 import std;
-import .internal.core;
+import .internal.geo_simplify_core;
 
 struct Polyline {
     n:  i64     = 0,
@@ -48,7 +48,7 @@ fn simplify(line: Polyline&, epsilon: i64) -> SimplifyResult {
         var max_d2: i64 = 0;
         var eps_sq: i64 = 0;
         for i in (a + 1)..b {
-            let num, den = core::perp_dist_sq_scaled(line.xs[i], line.ys[i], line.xs[a], line.ys[a], line.xs[b], line.ys[b]);
+            let num, den = geo_simplify_core::perp_dist_sq_scaled(line.xs[i], line.ys[i], line.xs[a], line.ys[a], line.xs[b], line.ys[b]);
             let scaled_eps = eps2 * den;
             if best_i < 0 || num > max_d2 {
                 max_d2 = num;
