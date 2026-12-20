@@ -1,6 +1,6 @@
 # k-geo-simplify
 
-K1811 · 边界简化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1811 · 边界简化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Douglas-Peucker 折线边界简化算法，基于精确整数叉积垂距平方比较，恒定保留首尾端点并拒绝非法容差或退化折线。
 
@@ -11,7 +11,7 @@ Douglas-Peucker 折线边界简化算法，基于精确整数叉积垂距平方�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_simplify;`：
 
 ```sh
-k add kense-labs/k-geo-simplify --version "^0.1.0"
+k add kense-labs/k-geo-simplify --version "^0.1.1"
 k lock
 k audit
 ```
