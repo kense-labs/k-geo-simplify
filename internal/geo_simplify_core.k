@@ -2,15 +2,27 @@ namespace geo_simplify_core;
 
 import std;
 
-fn perp_dist_sq_scaled(px: i64, py: i64, ax: i64, ay: i64, bx: i64, by: i64) -> i64, i64 {
-    let dx = bx - ax;
-    let dy = by - ay;
+inline fn farthest_point(xs: i64[16]&, ys: i64[16]&, a: i64, b: i64) -> i64, i64, i64 {
+    let ax = xs[a & 15];
+    let ay = ys[a & 15];
+    let dx = xs[b & 15] - ax;
+    let dy = ys[b & 15] - ay;
     let len2 = dx * dx + dy * dy;
+    var best_i: i64 = -1;
+    var max_d2: i64 = -1;
     if len2 == 0 {
-        let ex = px - ax;
-        let ey = py - ay;
-        return ex * ex + ey * ey, 1;
+        for i in (a + 1)..b {
+            let ex = xs[i & 15] - ax;
+            let ey = ys[i & 15] - ay;
+            let d2 = ex * ex + ey * ey;
+            if d2 > max_d2 { max_d2 = d2; best_i = i; }
+        }
+        return best_i, max_d2, 1;
     }
-    let cross = (px - ax) * dy - (py - ay) * dx;
-    return cross * cross, len2;
+    for i in (a + 1)..b {
+        let cross = (xs[i & 15] - ax) * dy - (ys[i & 15] - ay) * dx;
+        let d2 = cross * cross;
+        if d2 > max_d2 { max_d2 = d2; best_i = i; }
+    }
+    return best_i, max_d2, len2;
 }
